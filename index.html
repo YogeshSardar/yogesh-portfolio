@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Yogesh Sardar portfolio</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="claude:search" content="A warm dark, animated 3D developer portfolio with coral red accents: a greeting loader, custom cursor, a floating laptop that tilts toward the mouse, a giant scrolling name, counting highlight numbers, a vertical list of work and personal projects with results, and a glowing globe in the contact section. Also called a personal website, resume site or Three.js portfolio.">
+  <meta name="description" content="Yogesh Sardar, Full Stack Developer in Pune. React, Next.js, Node.js and AEM." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <div class="loader" id="loader" aria-hidden="true"><p id="greet">Hello</p></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="cur" id="cur" aria-hidden="true"><div class="ring"><em id="cur-label"></em></div></div>
+
+  <header class="top band">
+    <a class="logo" href="#top"><span class="c">©</span> Code by Yogesh</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#personal">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <button class="menuBtn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  <div class="menu" id="menu" hidden>
+    <p>Navigation</p>
+    <a href="#top">Home</a>
+    <a href="#work">Work</a>
+    <a href="#personal">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main>
+    <section class="hero" id="top">
+      <canvas id="laptop" aria-label="A 3D laptop with code on its screen"></canvas>
+      <div class="hero-right">
+        <span class="arrow" aria-hidden="true">↘</span>
+        <h1 id="role" data-scramble></h1>
+        <p id="role-sub"></p>
+      </div>
+      <div class="marq" aria-hidden="true"><div class="track" id="marq"></div></div>
+      <h2 class="sr" id="name"></h2>
+    </section>
+
+    <section class="intro band">
+      <div class="wrap intro-grid">
+        <p class="statement" id="bio" data-reveal></p>
+        <div class="intro-side" data-reveal>
+          <p>Fintech engineer at Bajaj Finserv. I care about pages that load fast, convert well and are easy for teams to maintain.</p>
+          <ul class="stack" id="stack"></ul>
+        </div>
+        <a class="roundBtn" href="#work" data-magnetic><span>See my work</span></a>
+      </div>
+    </section>
+
+    <section class="stats band" aria-label="Highlights">
+      <ul class="wrap" id="highlights"></ul>
+    </section>
+
+    <section class="band projects" id="work">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow" id="work-meta" data-scramble></p>
+          <h2 data-scramble>Work at <span id="company"></span></h2>
+        </div>
+        <ol class="plist" id="work-list"></ol>
+      </div>
+    </section>
+
+    <section class="band projects" id="personal">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow" data-scramble>Outside work</p>
+          <h2 data-scramble>Personal projects</h2>
+        </div>
+        <ol class="plist" id="personal-list"></ol>
+      </div>
+    </section>
+
+    <section class="band contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-text" data-reveal>
+          <h2 data-scramble>Let’s work<br><span>together.</span></h2>
+          <p>Open to full stack, frontend and AEM roles in Pune, anywhere in India or remote.</p>
+          <div class="links" id="links"></div>
+        </div>
+        <div class="globe-wrap">
+          <canvas id="globe" aria-label="A dotted globe with a marker on Pune"></canvas>
+          <p class="pin">Pune, India</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band foot">
+    <div class="wrap">
+      <span>© <span id="year"></span> Yogesh Sardar</span>
+      <span>Built with Vite and Three.js</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
