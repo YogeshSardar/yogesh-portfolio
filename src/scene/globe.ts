@@ -112,7 +112,7 @@ export function initGlobe(canvas: HTMLCanvasElement) {
   const arcs = CITIES.map(([la, lo], k) => {
     const q = latLonToVec(la, lo, R);
     const mid = pune.clone().add(q).multiplyScalar(0.5);
-    mid.setLength(R + pune.distanceTo(q) * 0.5);
+    mid.setLength(R + pune.distanceTo(q) * 0.28);
     const curve = new THREE.QuadraticBezierCurve3(pune, mid, q);
     const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(SEG));
     const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xe8653a, transparent: true, opacity: 0.7 }));
@@ -129,7 +129,7 @@ export function initGlobe(canvas: HTMLCanvasElement) {
   const orbit = new THREE.Group();
   orbit.rotation.set(1.15, 0, 0.35);
   scene.add(orbit);
-  orbit.add(new THREE.Mesh(new THREE.TorusGeometry(R * 1.32, 0.004, 8, 160), new THREE.MeshBasicMaterial({ color: 0x5a554d, transparent: true, opacity: 0.7 })));
+  orbit.add(new THREE.Mesh(new THREE.TorusGeometry(R * 1.24, 0.004, 8, 160), new THREE.MeshBasicMaterial({ color: 0x5a554d, transparent: true, opacity: 0.7 })));
   const sat = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 16), new THREE.MeshBasicMaterial({ color: 0xeee9df }));
   orbit.add(sat);
 
@@ -189,7 +189,7 @@ export function initGlobe(canvas: HTMLCanvasElement) {
         a.city.scale.setScalar(grow >= 1 ? 1 + 0.6 * fade * Math.max(0, 1 - (k - 1.2) * 2) + 0.4 : 1);
       }
       const sa = t * 0.5 * (motion || 0);
-      sat.position.set(Math.cos(sa) * R * 1.32, Math.sin(sa) * R * 1.32, 0);
+      sat.position.set(Math.cos(sa) * R * 1.24, Math.sin(sa) * R * 1.24, 0);
 
       renderer.render(scene, camera);
     }

@@ -100,7 +100,7 @@ export function initLaptop(canvas: HTMLCanvasElement) {
   // Fit the laptop to the screen width so it never gets cut off on narrow phones.
   const fit = () => {
     const halfTan = Math.tan((camera.fov * Math.PI) / 360) * camera.aspect;
-    const z = Math.max(10.5, 2.4 / halfTan);
+    const z = Math.max(10.5, 3.2 / halfTan);
     const narrow = camera.aspect < 0.8;
     camera.position.set(0, 1.8, z);
     camera.lookAt(0, narrow ? -z * 0.05 : -0.35, 0);

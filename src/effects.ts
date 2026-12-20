@@ -34,7 +34,13 @@ export function initCursor() {
   const ring = cur.querySelector<HTMLElement>('.ring')!;
   const label = document.getElementById('cur-label')!;
   let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
-  addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; }, { passive: true });
+  let seen = false;
+  ring.style.opacity = '0';
+  addEventListener('pointermove', (e) => {
+    x = e.clientX; y = e.clientY;
+    if (!seen) { seen = true; cx = x; cy = y; ring.style.opacity = '1'; }
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { seen = false; ring.style.opacity = '0'; });
   const loop = () => {
     cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
     ring.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
@@ -98,7 +104,22 @@ export function initReveals() {
       io.unobserve(el);
     }
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('[data-reveal], [data-count]').forEach((el) => io.observe(el));
+  const els = [...document.querySelectorAll<HTMLElement>('[data-reveal], [data-count]')];
+  els.forEach((el) => io.observe(el));
+  // Fast scrolls and menu jumps can skip past an element between frames: reveal anything above the fold.
+  let queued = false;
+  const sweep = () => {
+    queued = false;
+    const limit = innerHeight * 0.95;
+    for (const el of els) {
+      if (el.classList.contains('in') || el.getBoundingClientRect().top > limit) continue;
+      el.classList.add('in');
+      if (el.dataset.count) countUp(el);
+      io.unobserve(el);
+    }
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(sweep); } }, { passive: true });
+  sweep();
 }
 
 function countUp(el: HTMLElement) {
@@ -123,10 +144,17 @@ export function initMenu(scrollTo: (target: string) => void) {
   addEventListener('scroll', check, { passive: true });
   check();
   const set = (open: boolean) => {
+    if (menu.hidden === !open) return;
     menu.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) menu.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+    else if (menu.contains(document.activeElement)) btn.focus({ preventScroll: true });
   };
+  document.addEventListener('pointerdown', (e) => {
+    const t = e.target as Node;
+    if (!menu.hidden && !menu.contains(t) && !btn.contains(t)) set(false);
+  });
   btn.addEventListener("click", () => set(menu.hidden === true));
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
