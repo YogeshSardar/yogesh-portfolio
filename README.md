@@ -13,4 +13,4 @@ npm run dev
 npm run build   # output in dist/
 ```
 
-Deployed on Vercel (framework preset: Vite).
+Deployed on GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`).
