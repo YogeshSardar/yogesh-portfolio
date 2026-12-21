@@ -103,7 +103,7 @@ export function initLaptop(canvas: HTMLCanvasElement) {
     const z = Math.max(10.5, 3.2 / halfTan);
     const narrow = camera.aspect < 0.8;
     camera.position.set(0, 1.8, z);
-    camera.lookAt(0, narrow ? -z * 0.05 : -0.35, 0);
+    camera.lookAt(0, narrow ? z * 0.035 : -0.35, 0);
   };
   fit();
   new ResizeObserver(fit).observe(canvas);

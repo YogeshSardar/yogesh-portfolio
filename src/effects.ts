@@ -64,6 +64,16 @@ export function initMarquee(name: string) {
 
 /** Scroll-linked: the name slides up behind a clean mask, letter by letter, and returns on scroll up. */
 let letters: HTMLElement[] = [];
+let heroText: HTMLElement | null = null;
+export function setHeroHandoff(p: number) {
+  if (reducedMotion || !matchMedia('(max-width: 900px)').matches) return;
+  heroText ??= document.querySelector<HTMLElement>('.hero-right');
+  if (!heroText) return;
+  const k = Math.min(1, p / 0.35);
+  heroText.style.transform = k ? `translate3d(0, ${-k * 60}px, 0)` : '';
+  heroText.style.opacity = String(1 - k);
+}
+
 export function setNameDrift(p: number) {
   if (reducedMotion || !document.documentElement.classList.contains('settled')) return;
   if (!letters.length) letters = [...document.querySelectorAll<HTMLElement>('#marq span')];
@@ -140,7 +150,14 @@ export function initMenu(scrollTo: (target: string) => void) {
   const btn = document.getElementById('menuBtn') as HTMLButtonElement;
   const menu = document.getElementById('menu')!;
   const hero = document.querySelector<HTMLElement>('.hero')!;
-  const check = () => btn.classList.toggle('show', scrollY > 160);
+  let lastY = scrollY;
+  const check = () => {
+    const y = scrollY, dy = y - lastY;
+    if (y <= 160) btn.classList.remove('show');
+    else if (dy > 6) btn.classList.remove('show');      // reading down: get out of the way
+    else if (dy < -6) btn.classList.add('show');        // scrolling up: come back
+    if (Math.abs(dy) > 6 || y <= 160) lastY = y;
+  };
   addEventListener('scroll', check, { passive: true });
   check();
   const set = (open: boolean) => {

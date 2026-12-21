@@ -3,7 +3,7 @@ import { profile, highlights, stack, work, personal, type Project } from './data
 import { initLaptop } from './scene/laptop';
 import { initGlobe } from './scene/globe';
 import { initScroll } from './scroll';
-import { initScramble, initProgress, initGrid, scramble } from './effects';
+import { initScramble, initProgress, initGrid, scramble, setHeroHandoff } from './effects';
 import { runLoader, initCursor, initMarquee, setNameDrift, initMagnetic, initReveals, initMenu } from './effects';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -85,7 +85,7 @@ try {
 } catch (err) {
   console.warn('3D disabled:', err);
 }
-const goTo = initScroll({ onHero: (p) => { laptop.setScroll(p); setNameDrift(p); }, onVelocity: pushVelocity });
+const goTo = initScroll({ onHero: (p) => { laptop.setScroll(p); setNameDrift(p); setHeroHandoff(p); }, onVelocity: pushVelocity });
 initMenu(goTo);
 const toTop = () => { scrollTo(0, 0); goTo('reset'); };
 toTop();
