@@ -183,9 +183,13 @@ export function initMenu(scrollTo: (target: string) => void) {
 }
 
 /** Decode effect: characters cycle through code glyphs, then settle left to right. */
+const decoded = new WeakSet<HTMLElement>();
+const allowRepeat = new WeakSet<HTMLElement>();
 const GLYPHS = '01<>/{}[]=+*#$%&_;:ABCDEF';
 export function scramble(el: HTMLElement, dur = 900) {
   if (reducedMotion || el.dataset.scrambling) return;
+  if (!allowRepeat.has(el) && decoded.has(el)) return;
+  decoded.add(el);
   el.dataset.scrambling = '1';
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   const nodes: { n: Text; t: string }[] = [];
@@ -218,7 +222,12 @@ export function initScramble() {
   document.querySelectorAll<HTMLElement>('[data-scramble]').forEach((el) => io.observe(el));
   document.querySelectorAll<HTMLElement>('.plist li').forEach((li) => {
     const imp = li.querySelector<HTMLElement>('.impact');
-    if (imp) li.addEventListener('pointerenter', () => scramble(imp, 500));
+    if (imp) allowRepeat.add(imp);
+    // Re-decode on hover only for a real mouse. On phones, a finger touching a row while
+    // scrolling fires pointerenter too, which made the text re-animate on every scroll.
+    if (imp) li.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' && matchMedia('(hover: hover)').matches) scramble(imp, 500);
+    });
   });
 }
 
