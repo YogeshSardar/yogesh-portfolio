@@ -48,6 +48,11 @@ export const work: { company: string; role: string; period: string; projects: Pr
       tech: [],
     },
     {
+      name: 'Business Loan journey',
+      what: 'End-to-end Business Loan application journey built in Next.js with server-side rendering, from landing page to application.',
+      tech: ['Next.js', 'SSR', 'React'],
+    },
+    {
       name: 'Web performance',
       what: 'Tuned loading, rendering and assets across loan product pages for better SEO and fewer bounces.',
       impact: 'Core Web Vitals improved by 25%',
