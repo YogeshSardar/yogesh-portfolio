@@ -27,7 +27,7 @@ const item = (p: Project, i: number) => `
     <div>
       <h3>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</h3>
       <p>${esc(p.what)}</p>
-      ${p.tech.length ? `<div class="tags">${p.tech.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+      ${p.tech.length ? `<div class="tags">${p.tech.map((t) => `<span${t === p.highlight ? ' class="hl"' : ''}>${esc(t)}</span>`).join('')}</div>` : ''}
     </div>
     ${p.impact ? `<div class="impact">${esc(p.impact)}</div>` : '<div></div>'}
   </li>`;

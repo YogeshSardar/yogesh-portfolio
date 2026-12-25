@@ -28,6 +28,7 @@ export type Project = {
   impact?: string;
   tech: string[];
   link?: string;
+  highlight?: string; // tech tag shown in the accent colour
 };
 
 export const work: { company: string; role: string; period: string; projects: Project[] } = {
@@ -48,9 +49,11 @@ export const work: { company: string; role: string; period: string; projects: Pr
       tech: [],
     },
     {
-      name: 'Business Loan journey',
-      what: 'End-to-end Business Loan application journey built in Next.js with server-side rendering, from landing page to application.',
+      name: 'Business Loan journey in Next.js',
+      what: 'Complete end-to-end Business Loan application journey, built in Next.js with server-side rendering, from landing page to application.',
+      impact: 'End-to-end in Next.js with SSR',
       tech: ['Next.js', 'SSR', 'React'],
+      highlight: 'Next.js',
     },
     {
       name: 'Web performance',

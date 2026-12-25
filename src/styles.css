@@ -199,6 +199,7 @@ html.js.ready .marq .track span { transform: none; opacity: 1; }
 .plist p { font-size: 16px; margin: 10px 0 0; color: var(--muted); max-width: 60ch; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .tags span { font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--muted); }
+.tags span.hl { color: var(--ember); border-color: var(--ember); background: rgba(232,101,58,.1); font-weight: 600; }
 .impact { font-variant-numeric: tabular-nums; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.35; color: var(--go); font-weight: 500; }
 
 /* Contact */
